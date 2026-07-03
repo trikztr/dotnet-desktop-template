@@ -1,0 +1,17 @@
+bin/
+obj/
+.env
+.env.*
+!.env.example
+.vs/
+.vscode/
+*.user
+*.suo
+TestResults/
+coverage/
+artifacts/
+.aspire/
+BenchmarkDotNet.Artifacts/
+*.log
+testlog*.txt
+.DS_Store

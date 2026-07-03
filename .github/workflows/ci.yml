@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify-template:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Format check
+        run: dotnet csharpier check .
+
+      - name: Pack template
+        run: dotnet pack DotnetDesktopTemplate.slnx -c Release
+
+      - name: Install and verify generated app
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem -Path bin/Release -Filter "DotnetDesktopTemplate.*.nupkg" | Select-Object -First 1
+          dotnet new install $package.FullName
+          $sample = Join-Path $env:RUNNER_TEMP "generated-app"
+          dotnet new dotnet-desktop-app -n Acme.SampleApp --appTitle "Sample App" -o $sample
+          dotnet tool restore --tool-manifest "$sample/dotnet-tools.json"
+          dotnet csharpier check $sample
+          dotnet build "$sample/Acme.SampleApp.slnx"
+          dotnet test "$sample/Acme.SampleApp.slnx" --no-build
+          dotnet publish "$sample/src/DesktopApp/DesktopApp.csproj" -c Release -r win-x64 --self-contained true -o "$sample/artifacts/publish/win-x64"

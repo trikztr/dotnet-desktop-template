@@ -93,8 +93,16 @@ public sealed class JsonFileAppStorage : IAppStorage
 
         var root = Path.GetFullPath(appDataPathProvider.AppDataDirectory);
         var path = Path.GetFullPath(Path.Combine(root, relativePath));
+        var relativeToRoot = Path.GetRelativePath(root, path);
 
-        if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+        if (
+            relativeToRoot.Equals("..", StringComparison.Ordinal)
+            || relativeToRoot.StartsWith(
+                $"..{Path.DirectorySeparatorChar}",
+                StringComparison.Ordinal
+            )
+            || Path.IsPathRooted(relativeToRoot)
+        )
         {
             throw new ArgumentException(
                 "Path must stay inside the app data directory.",

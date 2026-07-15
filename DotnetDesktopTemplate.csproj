@@ -3,18 +3,27 @@
     <TargetFramework>net10.0</TargetFramework>
     <PackageId>DotnetDesktopTemplate</PackageId>
     <Version>0.1.0</Version>
+    <Title>.NET Cross-Platform Desktop App Template</Title>
     <Authors>Trym Zimmer</Authors>
+    <Copyright>Copyright (c) 2026 Trym Zimmer</Copyright>
     <Description>dotnet new template for cross-platform Avalonia desktop applications.</Description>
     <PackageTags>dotnet-new;templates;avalonia;desktop;mvvm</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/trikztr/dotnet-desktop-template</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/trikztr/dotnet-desktop-template.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageType>Template</PackageType>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <IncludeContentInPack>true</IncludeContentInPack>
     <EnableDefaultItems>false</EnableDefaultItems>
     <NoDefaultExcludes>true</NoDefaultExcludes>
-    <NoPackageAnalysis>true</NoPackageAnalysis>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE.md" Pack="true" PackagePath="\" />
     <Content
       Include="content\**\*"
       Exclude="content\**\bin\**;content\**\obj\**"

@@ -4,8 +4,10 @@
   "classifications": ["Desktop", "Avalonia", "MVVM"],
   "identity": "DotnetDesktopTemplate.AvaloniaApp",
   "name": ".NET Cross-Platform Desktop App",
+  "description": "Creates a production-ready cross-platform Avalonia desktop application with MVVM, dependency injection, persistence, tests, and CI.",
   "shortName": "dotnet-desktop-app",
   "sourceName": "Company.DesktopApp",
+  "defaultName": "Company.DesktopApp",
   "preferNameDirectory": true,
   "primaryOutputs": [
     {
@@ -21,8 +23,17 @@
       "type": "parameter",
       "datatype": "text",
       "defaultValue": "Desktop App",
+      "displayName": "Application title",
       "description": "Display title for the desktop application.",
       "replaces": "Desktop App"
+    },
+    "copyrightYear": {
+      "type": "generated",
+      "generator": "now",
+      "parameters": {
+        "format": "yyyy"
+      },
+      "replaces": "TemplateCopyrightYear"
     }
   },
   "postActions": [

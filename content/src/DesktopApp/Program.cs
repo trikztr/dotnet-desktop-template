@@ -1,5 +1,4 @@
 using Avalonia;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -34,22 +33,7 @@ internal static class Program
     private static IHostBuilder CreateHostBuilder(string[] args)
     {
         return Host.CreateDefaultBuilder(args)
-            .ConfigureAppConfiguration(
-                (_, configuration) =>
-                {
-                    configuration.AddJsonFile(
-                        "appsettings.json",
-                        optional: false,
-                        reloadOnChange: true
-                    );
-                    configuration.AddJsonFile(
-                        "appsettings.Development.json",
-                        optional: true,
-                        reloadOnChange: true
-                    );
-                    configuration.AddEnvironmentVariables();
-                }
-            )
+            .UseContentRoot(AppContext.BaseDirectory)
             .ConfigureLogging(logging =>
             {
                 logging.ClearProviders();

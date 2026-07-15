@@ -18,7 +18,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
+    <None
+      Update="appsettings.json"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="PreserveNewest"
+    />
+    <None
+      Update="appsettings.Development.json"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="Never"
+    />
   </ItemGroup>
 </Project>

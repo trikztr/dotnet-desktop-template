@@ -1,5 +1,9 @@
 # Contributing
 
+Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+Use GitHub issues for bugs and feature requests. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
 ## Verification
 
 Run relevant checks before committing:

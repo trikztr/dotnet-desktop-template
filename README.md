@@ -47,3 +47,7 @@ Keeping generated files under `content/` prevents package-maintenance files from
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [SECURITY.md](SECURITY.md) for private vulnerability reporting.

@@ -43,6 +43,18 @@ public sealed class JsonFileAppStorageTests : IDisposable
         );
     }
 
+    [Fact]
+    public async Task WriteJsonAsync_WhenSiblingNameStartsWithRootName_Throws()
+    {
+        var storage = CreateStorage();
+        var siblingName = $"{Path.GetFileName(testDirectory)}Backup";
+        var relativePath = Path.Combine("..", siblingName, "outside.json");
+
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            storage.WriteJsonAsync(relativePath, new SampleValue("Ada", 42))
+        );
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(testDirectory))

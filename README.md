@@ -23,7 +23,7 @@ dotnet test
 
 Generated repositories include:
 
-- Avalonia desktop app targeting .NET 10
+- Avalonia desktop app targeting .NET 11
 - MVVM with `CommunityToolkit.Mvvm`
 - Generic Host, dependency injection, logging, and configuration
 - JSON persistence abstraction with atomic writes

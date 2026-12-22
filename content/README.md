@@ -1,6 +1,6 @@
 # Company.DesktopApp
 
-Cross-platform desktop application built with .NET 10 and Avalonia.
+Cross-platform desktop application built with .NET 11 and Avalonia.
 
 ## Setup
 
